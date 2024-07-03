@@ -82,7 +82,12 @@ fun AppCompatActivity.showToast(message: String) {
 }*/
 
 fun AppCompatActivity.fullScreen() {
-    window.setFlags(512, 512)
+    window.apply {
+        setFlags(512,512)
+        decorView.systemUiVisibility =
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        statusBarColor = Color.TRANSPARENT
+    }
 }
 
 fun EditText.getValue(): String = this.text.toString().trim()
@@ -96,6 +101,18 @@ fun AppCompatActivity.statusBarTransparentWithWhite() {
             clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
             addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
             decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            statusBarColor = Color.TRANSPARENT
+        }
+    }
+}
+
+fun AppCompatActivity.statusBarTransparentWithBlackIcons() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+        window.apply {
+            clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+            addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+            decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
             statusBarColor = Color.TRANSPARENT
         }
     }
