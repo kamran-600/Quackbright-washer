@@ -1,14 +1,263 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ui.home.ProfileFragment">
+    android:layout_height="match_parent">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="0dp"
+        android:background="@color/white"
+        tools:context=".ui.home.ProfileFragment">
 
-</FrameLayout>
+        <View
+            android:id="@+id/topProfileView"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:background="#F5F1F8"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/ivProfileImage"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:background="@drawable/profile_img_bg"
+            android:src="@drawable/hom_profile"
+            app:layout_constraintBottom_toBottomOf="@+id/topProfileView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/topProfileView" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvDriverName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Shubham Singh"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_medium"
+            app:layout_constraintEnd_toEndOf="@+id/ivProfileImage"
+            app:layout_constraintStart_toStartOf="@+id/ivProfileImage"
+            app:layout_constraintTop_toBottomOf="@+id/ivProfileImage" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvMyProfile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="My Profile"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvDriverName"
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvTermsConditions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Terms &amp; Conditions"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvMyProfile"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPrivacyPolicy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Privacy Policy"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvTermsConditions"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvAboutUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="About Us"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvPrivacyPolicy"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvFAQ"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="FAQs"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvAboutUs"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvContactUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Contact Us"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvFAQ"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvRateUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Rate Us"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvContactUs"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvChangeLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Change Language"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintTop_toBottomOf="@+id/tvRateUs"
+
+
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvLogout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="30dp"
+            android:background="@drawable/profile_item_bg"
+            android:drawableStart="@drawable/hom_profile_active"
+            android:drawableEnd="@drawable/arrow_back"
+            android:drawablePadding="10dp"
+            android:elevation="1dp"
+            android:gravity="center_vertical"
+            android:paddingVertical="15dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="Logout"
+            android:textColor="#1A1A1A"
+            android:textSize="14sp"
+            app:fontFamily="@font/gotham_book"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvChangeLanguage"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
