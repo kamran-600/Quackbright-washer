@@ -91,6 +91,23 @@
         app:layout_constraintTop_toBottomOf="@+id/pinview" />
 
     <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvOtpTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="00:30"
+        android:layout_marginStart="5dp"
+        android:textSize="12sp"
+        app:fontFamily="@font/gotham_book"
+        android:textColor="@color/Project_gray"
+        android:drawablePadding="5dp"
+        android:visibility="visible"
+        app:layout_constraintStart_toEndOf="@+id/tvResendOTP"
+        app:layout_constraintTop_toTopOf="@+id/tvResendOTP"
+        app:layout_constraintBottom_toBottomOf="@+id/tvResendOTP"
+        />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvVerify"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

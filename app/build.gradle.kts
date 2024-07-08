@@ -51,6 +51,8 @@ dependencies {
     implementation("com.intuit.sdp:sdp-android:1.1.0")
     implementation("com.hbb20:ccp:2.7.0")
     implementation ("com.github.bumptech.glide:glide:4.15.1")
+    implementation("com.karumi:dexter:6.2.2")
+
 
 
     //Retrofit and RxJava

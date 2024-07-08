@@ -51,7 +51,7 @@ private constructor(val context: Context) {
         set(value) = sharedPreferences.set("is_mobileVerified", value)
 
     var isUserLogin: Int?
-        get() = sharedPreferences["isUserLogin", 0]
+        get() = sharedPreferences["isUserLogin", 1]
         set(value) = sharedPreferences.set("isUserLogin", value)
 
     var isFrom: String
@@ -207,9 +207,12 @@ private constructor(val context: Context) {
         get() = sharedPreferences["login_first", 0]!!
         set(value) = sharedPreferences.set("login_first", value)
 
-    var isLanguageSelected: String?
-        get() = sharedPreferences["isLanguageSelected", ""]
+    var isLanguageSelected: Int?
+        get() = sharedPreferences["isLanguageSelected", 0]
         set(value) = sharedPreferences.set("isLanguageSelected", value)
+    var isSelectedStatus: Int?
+        get() = sharedPreferences["isSelectedStatus", 0]
+        set(value) = sharedPreferences.set("isSelectedStatus", value)
 
     var is_socialProfileVerified: Boolean
         get() = sharedPreferences["is_socialProfileVerified", false]!!

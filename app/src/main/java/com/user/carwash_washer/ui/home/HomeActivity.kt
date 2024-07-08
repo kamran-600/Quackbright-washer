@@ -19,7 +19,7 @@ class HomeActivity : BaseActivity() {
         initControl()
         binding.bottomNavigationView.itemIconTintList = null
         replaceFragment(BookingFragment())
-        SharedPreferenceUtil.getInstance(this).isUserLogin = 1
+        SharedPreferenceUtil.getInstance(this).isUserLogin = 2
         statusBarTransparentWithBlackIcons()
 
     }

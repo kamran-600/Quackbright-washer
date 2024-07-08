@@ -1,5 +1,7 @@
 package com.user.carwash_washer.util
 
+import com.user.carwash_washer.ui.change_password.ChangePasswordActivity
+
 object AppConstant {
 
     const val PASSWORD_PATTERN =
@@ -38,12 +40,16 @@ object AppConstant {
 
 
 
-    const val BASE_URL = "http://18.61.198.76:3000"
+    const val BASE_URL = "http://16.24.20.105:3000/api/v1/"
+    const val Image_URL = "http://43.204.89.86:3000/"
 
-    const val Signup = "api/v1/user/auth/user"
-    const val OtpVerify = "api/v1/user/auth/user/otp"
-    const val Login = "api/v1/user/auth/user/login"
-    const val ResetOtp = "api/v1/user/auth/user/otp"
+
+    const val Login = "car_washer/auth/login"
+    const val ForgetPassword = "car_washer/auth/forget_password"
+    const val VerifyOtp = "car_washer/auth/verify_otp"
+    const val ChangePassword = "car_washer/auth/forget_change_password"
+    const val GetProfile = "car_washer/profile"
+    const val UpdateStatus = "car_washer/profile/update_status"
 
 
 

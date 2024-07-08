@@ -10,15 +10,22 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.ViewModelProvider
+import com.bumptech.glide.Glide
 import com.user.carwash_washer.R
+import com.user.carwash_washer.ViewModel.M1ViewModel
 import com.user.carwash_washer.databinding.FragmentProfileBinding
 import com.user.carwash_washer.ui.login.LoginActivity
 import com.user.carwash_washer.ui.my_profile.MyProfileActivity
+import com.user.carwash_washer.util.ErrorUtil
+import com.user.carwash_washer.util.ProgressDialogUtils
 import com.user.carwash_washer.util.SharedPreferenceUtil
 import com.user.carwash_washer.util.showToastF
 
 class ProfileFragment : Fragment(), View.OnClickListener {
     lateinit var binding: FragmentProfileBinding
+    lateinit var model: M1ViewModel
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,6 +44,9 @@ class ProfileFragment : Fragment(), View.OnClickListener {
     }
 
     private fun initView() {
+        model = ViewModelProvider(this)[M1ViewModel::class.java]
+        model.GetProfileApi(access_token = SharedPreferenceUtil.getInstance(requireContext()).accessToken)
+
 
     }
 
@@ -45,9 +55,6 @@ class ProfileFragment : Fragment(), View.OnClickListener {
         binding.tvLogout.setOnClickListener(this)
     }
 
-    private fun observer() {
-
-    }
 
     override fun onClick(v: View?) {
         when (v?.id) {
@@ -61,6 +68,32 @@ class ProfileFragment : Fragment(), View.OnClickListener {
         }
     }
 
+    private fun observer() {
+        model.getProfileResponse.observe(viewLifecycleOwner)
+        {
+            val profileImage = it.data?.washerData?.profileImage
+            if (!profileImage.isNullOrEmpty()) {
+                Glide.with(this).load(profileImage).centerCrop()
+                    .placeholder(R.drawable.profile_img_bg)
+                    .into(binding.ivProfileImage)
+                binding.tvDriverName.text= it?.data.washerData.name
+            }
+        }
+        model.progress.observe(viewLifecycleOwner) {
+            if (it) {
+                ProgressDialogUtils.getInstance().hideProgress()
+                ProgressDialogUtils.getInstance().showProgress(requireContext(), false)
+            } else {
+                ProgressDialogUtils.getInstance().hideProgress()
+            }
+        }
+        model.error.observe(viewLifecycleOwner) {
+            ErrorUtil.handlerGeneralError(requireContext(), it)
+        }
+
+    }
+
+
     fun showDialogLogOut() {
         val dialogLayout = LayoutInflater.from(context).inflate(R.layout.logout_dailog, null)
         val myyesButton = dialogLayout.findViewById<Button>(R.id.myyesButton)
@@ -72,7 +105,7 @@ class ProfileFragment : Fragment(), View.OnClickListener {
             setCancelable(false)
         }.show()
         myyesButton.setOnClickListener {
-            SharedPreferenceUtil.getInstance(requireContext()).isUserLogin = 0
+            SharedPreferenceUtil.getInstance(requireContext()).isUserLogin = 1
             startActivity(Intent(requireContext(), LoginActivity::class.java))
             showToastF("Logout Successfully")
             myBuilder.apply { dismiss() }
