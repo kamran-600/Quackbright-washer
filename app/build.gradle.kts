@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.user.carwash_washer"
+    namespace = "com.app.carwash.washer"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.user.carwash_washer"
+        applicationId = "com.app.carwash.washer"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
