@@ -40,14 +40,14 @@ class LanguageActivity : BaseActivity() {
     }
 
     override fun initViews() {
-        language="ar"
-        binding.tvEnglish.text="Arabic"
+        language = "ar"
+        binding.tvEnglish.text = "Arabic"
         binding.cclSelectLanguage.isVisible = false
         val boldTypeface = ResourcesCompat.getFont(this, R.font.gotham_bold)
         val mediumTypeface = ResourcesCompat.getFont(this, R.font.gotham_book)
-        binding.tvEnglishLanguage.typeface =  mediumTypeface
+        binding.tvEnglishLanguage.typeface = mediumTypeface
         binding.tvUrduLanguage.typeface = mediumTypeface
-        binding.tvArabicLanguage.typeface =  boldTypeface
+        binding.tvArabicLanguage.typeface = boldTypeface
 
     }
 
@@ -60,8 +60,8 @@ class LanguageActivity : BaseActivity() {
             }
         }
         binding.tvEnglishLanguage.setOnClickListener {
-            language="en"
-            binding.tvEnglish.text="English"
+            language = "en"
+            binding.tvEnglish.text = "English"
             binding.cclSelectLanguage.isVisible = false
             val boldTypeface = ResourcesCompat.getFont(this, R.font.gotham_bold)
             val mediumTypeface = ResourcesCompat.getFont(this, R.font.gotham_book)
@@ -72,25 +72,25 @@ class LanguageActivity : BaseActivity() {
 
         }
         binding.tvUrduLanguage.setOnClickListener {
-            language="ar"
-            binding.tvEnglish.text="Urdu"
+            language = "ur"
+            binding.tvEnglish.text = "Urdu"
             binding.cclSelectLanguage.isVisible = false
             val boldTypeface = ResourcesCompat.getFont(this, R.font.gotham_bold)
             val mediumTypeface = ResourcesCompat.getFont(this, R.font.gotham_book)
-            binding.tvEnglishLanguage.typeface =  mediumTypeface
+            binding.tvEnglishLanguage.typeface = mediumTypeface
             binding.tvUrduLanguage.typeface = boldTypeface
             binding.tvArabicLanguage.typeface = mediumTypeface
 
         }
         binding.tvArabicLanguage.setOnClickListener {
-            language="ar"
-            binding.tvEnglish.text="Arabic"
+            language = "ar"
+            binding.tvEnglish.text = "Arabic"
             binding.cclSelectLanguage.isVisible = false
             val boldTypeface = ResourcesCompat.getFont(this, R.font.gotham_bold)
             val mediumTypeface = ResourcesCompat.getFont(this, R.font.gotham_book)
-            binding.tvEnglishLanguage.typeface =  mediumTypeface
+            binding.tvEnglishLanguage.typeface = mediumTypeface
             binding.tvUrduLanguage.typeface = mediumTypeface
-            binding.tvArabicLanguage.typeface =  boldTypeface
+            binding.tvArabicLanguage.typeface = boldTypeface
 
         }
         binding.tvContinue.setOnClickListener {
@@ -99,10 +99,13 @@ class LanguageActivity : BaseActivity() {
                     startActivity(Intent(this, LoginActivity::class.java))
                     SharedPreferenceUtil.getInstance(this).isLanguageSelected = 2
                     finish()
-                }
-                else if(language == "en"){
+                } else if (language == "en") {
                     startActivity(Intent(this, SplashActivity::class.java))
                     SharedPreferenceUtil.getInstance(this).isLanguageSelected = 1
+                    finish()
+                } else if (language == "ur") {
+                    startActivity(Intent(this, SplashActivity::class.java))
+                    SharedPreferenceUtil.getInstance(this).isLanguageSelected = 3
                     finish()
                 }
             } else {
@@ -116,7 +119,6 @@ class LanguageActivity : BaseActivity() {
         Dexter.withActivity(this).withPermissions(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION,
-            Manifest.permission.CAMERA,
             Manifest.permission.POST_NOTIFICATIONS, // This is not a standard Android permission
             //Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE // Notification permission
         ).withListener(object : MultiplePermissionsListener {
@@ -149,7 +151,7 @@ class LanguageActivity : BaseActivity() {
     private fun showSettingsDialog() {
         val builder = AlertDialog.Builder(this)
         builder.setTitle("Permissions Required")
-        builder.setMessage("This app requires Location and Notification permissions and camera permissions to function properly. You can grant them in the app settings.")
+        builder.setMessage("This app requires Location and Notification permissions to function properly. You can grant them in the app settings.")
 
         // Open app settings when the dialog positive button is clicked
         builder.setPositiveButton("GOTO SETTINGS") { dialog, which ->
@@ -188,13 +190,21 @@ class LanguageActivity : BaseActivity() {
             }
         }
     }
+
     private fun hasPermissions(): Boolean {
-        return (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
+        return (ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+                && ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+                && ContextCompat.checkSelfPermission(
+            this,
+            Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED)
         //  && ContextCompat.checkSelfPermission(this, Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE) == PackageManager.PERMISSION_GRANTED)
     }
-
-
 
 }

@@ -1,7 +1,5 @@
 package com.user.carwash_washer.util
 
-import com.user.carwash_washer.ui.change_password.ChangePasswordActivity
-
 object AppConstant {
 
     const val PASSWORD_PATTERN =

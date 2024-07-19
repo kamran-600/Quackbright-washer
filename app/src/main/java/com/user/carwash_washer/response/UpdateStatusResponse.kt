@@ -81,7 +81,9 @@ data class UpdateStatusResponse(
             @SerializedName("updatedAt")
             val updatedAt: String?,
             @SerializedName("washer_status")
-            val washerStatus: Int?
+            val washerStatus: Int?,
+            @SerializedName("washer_status_time")
+            val washerStatusTime: Long?
         ) {
             data class BankDetails(
                 @SerializedName("account_holder_name")

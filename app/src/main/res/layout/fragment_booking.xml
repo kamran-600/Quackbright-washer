@@ -55,15 +55,25 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
-        android:drawableStart="@drawable/bkng_dot_single_vehicle"
         android:drawableEnd="@drawable/arrow_drop_down_filled"
         android:drawablePadding="2dp"
+        android:layout_marginStart="5dp"
         android:fontFamily="@font/gotham_book"
         android:text="Available"
         android:textColor="@color/black"
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="@+id/tvName"
         app:layout_constraintTop_toBottomOf="@+id/tvName" />
+    <ImageView
+        android:id="@+id/imgDot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/bkng_dot_single_vehicle"
+        android:layout_marginEnd="2dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvAvailable"
+        app:layout_constraintEnd_toStartOf="@+id/tvAvailable"
+        app:layout_constraintTop_toTopOf="@+id/tvAvailable" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cclSelectWasherStatus"
         android:layout_width="90dp"
@@ -127,7 +137,7 @@
             android:paddingVertical="6dp"
             android:paddingStart="10dp"
             android:text="Offline"
-            android:drawableTint="#D2D5D2"
+            android:drawableTint="#C9CAC9"
             android:drawablePadding="5dp"
             android:drawableStart="@drawable/bkng_dot_single_vehicle"
             android:textColor="@color/black"
@@ -152,14 +162,14 @@
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/tvTimer"
-        android:layout_width="wrap_content"
+        android:layout_width="85dp"
         android:layout_height="wrap_content"
         android:text="00:00:00"
         android:textSize="12dp"
         android:textColor="#00B131"
         android:paddingVertical="5dp"
         android:layout_marginTop="5dp"
-        android:paddingHorizontal="20dp"
+        android:gravity="center"
         android:background="@drawable/project_timer_bg"
         app:fontFamily="@font/gotham_medium"
        app:layout_constraintStart_toStartOf="@+id/tvAvailable"

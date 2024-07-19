@@ -105,11 +105,19 @@ class ProfileFragment : Fragment(), View.OnClickListener {
             setCancelable(false)
         }.show()
         myyesButton.setOnClickListener {
-            SharedPreferenceUtil.getInstance(requireContext()).isUserLogin = 1
-            startActivity(Intent(requireContext(), LoginActivity::class.java))
-            showToastF("Logout Successfully")
-            myBuilder.apply { dismiss() }
-            requireActivity().finishAffinity()
+            if (SharedPreferenceUtil.getInstance(requireContext()).isSelectedStatus==4)
+            {
+                SharedPreferenceUtil.getInstance(requireContext()).isUserLogin = 1
+                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                showToastF("Logout Successfully")
+                myBuilder.apply { dismiss() }
+                requireActivity().finishAffinity()
+            }
+            else{
+                showToastF("To log out, please switch your status to offline first")
+
+            }
+
         }
         myNoButton.setOnClickListener { myBuilder.apply { dismiss() } }
 

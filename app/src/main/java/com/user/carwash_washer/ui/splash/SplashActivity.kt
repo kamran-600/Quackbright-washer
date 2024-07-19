@@ -2,13 +2,9 @@ package com.user.carwash_washer.ui.splash
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.media.MediaPlayer
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
-import android.os.Looper
 import android.widget.VideoView
-import com.user.carwash_washer.R
 import com.user.carwash_washer.base.BaseActivity
 import com.user.carwash_washer.databinding.ActivitySplashBinding
 import com.user.carwash_washer.ui.home.HomeActivity
@@ -29,8 +25,8 @@ class SplashActivity : BaseActivity() {
         initViews()
         initControl()
         fullScreen()
-        videoView = binding.videoView
-        playVideo()
+        //  videoView = binding.videoView
+        //  playVideo()
 
     }
 
@@ -38,22 +34,7 @@ class SplashActivity : BaseActivity() {
     }
 
     override fun initControl() {
-    }
-
-    private fun playVideo() {
-        val videoPath: String =
-            if (SharedPreferenceUtil.getInstance(this).isLanguageSelected == 1) {
-                "android.resource://" + packageName + "/" + R.raw.animated_splash_en  // English video
-            } else {
-                "android.resource://" + packageName + "/" + R.raw.animated_splash_ar  // Arabic video
-            }
-        videoView.setVideoURI(Uri.parse(videoPath))
-        videoView.setOnPreparedListener(MediaPlayer.OnPreparedListener { mp ->
-            mp.isLooping = false
-            mp.setVolume(0f, 0f)
-            videoView.start()
-        })
-        videoView.setOnCompletionListener {
+        Handler().postDelayed({
             if (SharedPreferenceUtil.getInstance(this).isUserLogin == 2) {
                 startActivity(Intent(this, HomeActivity::class.java))
                 finish()
@@ -75,8 +56,12 @@ class SplashActivity : BaseActivity() {
                 }
 
             }
-        }
+
+
+        }, 3000)
     }
 
 
 }
+
+

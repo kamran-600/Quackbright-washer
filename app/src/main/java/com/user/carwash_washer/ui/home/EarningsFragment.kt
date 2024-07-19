@@ -5,8 +5,6 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.user.carwash_washer.R
-import com.user.carwash_washer.databinding.FragmentBookingBinding
 import com.user.carwash_washer.databinding.FragmentEarningsBinding
 
 class EarningsFragment : Fragment() {

@@ -10,7 +10,6 @@ import com.user.carwash_washer.ui.login.LoginActivity
 import com.user.carwash_washer.util.ErrorUtil
 import com.user.carwash_washer.util.ProgressDialogUtils
 import com.user.carwash_washer.util.SharedPreferenceUtil
-import com.user.carwash_washer.util.isValidPassword
 import com.user.carwash_washer.util.showToast
 import com.user.carwash_washer.util.statusBarTransparentWithBlackIcons
 
@@ -69,7 +68,7 @@ class ChangePasswordActivity : BaseActivity() {
     }
 
     private fun isValidation(): Boolean {
-        if (binding.etEnterYourPassword.text.toString().isEmpty() || (binding.etEnterYourPassword.text?.length!! < 8 || binding.etEnterYourPassword.text?.length!! > 16)
+        if (binding.etEnterYourPassword.text.toString().isEmpty() || (binding.etEnterYourPassword.text?.length!! < 2 || binding.etEnterYourPassword.text?.length!! > 16)
         ) {
             showToast("Enter Password")
             return false

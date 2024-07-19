@@ -90,16 +90,16 @@ class LoginActivity : BaseActivity() {
     }
     private fun validation(): Boolean {
         if (binding.edPhoneNumber.text.toString().isNullOrEmpty()) {
-            showToast("Please enter mobile number")
+            showToast("Please Enter Mobile Number")
             return false
         }
 
         if (!binding.edPhoneNumber.text.toString().isValidMobile) {
-            showToast("Please enter a valid mobile number")
+            showToast("Please Enter Valid Mobile Number")
             return false
         }
         if (binding.etEnterYourPassword.text.toString().isNullOrEmpty()) {
-            showToast("Please enter your password")
+            showToast("Please Enter Password")
             return false
         }
 

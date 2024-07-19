@@ -31,6 +31,11 @@ private constructor(val context: Context) {
         }
     }
 
+    var currentTimerValue: Long?
+        get() = sharedPreferences["currentTimerValue"]!!
+        set(value) = sharedPreferences.set("currentTimerValue", value)
+
+
     var deviceToken: String?
         get() = sharedPreferences["deviceToken", "1"]!!
         set(value) = sharedPreferences.set("deviceToken", value)

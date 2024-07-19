@@ -146,12 +146,10 @@ class M1ViewModel : BaseViewModel() {
     }
  val updateStatusResponse = MutableLiveData<UpdateStatusResponse>()
     fun UpdateStatusApi(
-        access_token: String,washer_status:Int
+        access_token: String,washer_status:Int,washer_status_time:Long
     ) {
         disposable = api.UpdateStatus(
-            access_token, washer_status
-
-
+            access_token , washer_status, washer_status_time
         )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())

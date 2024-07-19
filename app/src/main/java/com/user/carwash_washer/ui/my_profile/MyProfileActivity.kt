@@ -1,6 +1,5 @@
 package com.user.carwash_washer.ui.my_profile
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
@@ -10,7 +9,6 @@ import com.user.carwash_washer.R
 import com.user.carwash_washer.ViewModel.M1ViewModel
 import com.user.carwash_washer.base.BaseActivity
 import com.user.carwash_washer.databinding.ActivityMyProfileBinding
-import com.user.carwash_washer.databinding.FragmentProfileBinding
 import com.user.carwash_washer.util.ErrorUtil
 import com.user.carwash_washer.util.ProgressDialogUtils
 import com.user.carwash_washer.util.SharedPreferenceUtil
@@ -84,7 +82,7 @@ class MyProfileActivity : BaseActivity() {
                 binding.tvJD948rjf94.text= it?.data.washerData.bankDetails?.code
                 binding.tvAhmadUllah.text= it?.data.washerData.bankDetails?.accountHolderName
                 binding.tv124854562475.text= it?.data.washerData.bankDetails?.accountNumber.toString()
-                binding.tvSA038000006067519.text= it?.data.washerData.bankDetails?.accountNumber.toString()
+               // binding.tvSA038000006067519.text= it?.data.washerData.bankDetails?.accountNumber.toString()
             }
         }
         model.progress.observe(this) {

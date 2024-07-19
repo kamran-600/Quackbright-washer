@@ -26,6 +26,7 @@ class HomeActivity : BaseActivity() {
 
     override fun initViews() {
 
+
     }
 
     override fun initControl() {

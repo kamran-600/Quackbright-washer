@@ -39,53 +39,33 @@ interface ApiInterface {
     @FormUrlEncoded
     @POST(AppConstant.VerifyOtp)
     fun VerifyOtp(
-        @Header("access_token")access_token:String,
-        @Field("otp") otp: String
+        @Header("access_token") access_token: String,
+        @Field("otp") otp: String,
     ): Observable<Verifyotpresponse>
 
-  @FormUrlEncoded
+    @FormUrlEncoded
     @POST(AppConstant.ChangePassword)
     fun ChangePassword(
-        @Header("access_token")access_token:String,
+        @Header("access_token") access_token: String,
         @Field("new_password") new_password: String,
-        @Field("confirm_new_password") confirm_new_password: String
+        @Field("confirm_new_password") confirm_new_password: String,
     ): Observable<ChangePasswordResponse>
 
     @GET(AppConstant.GetProfile)
     fun GetProfile(
-        @Header("access_token")access_token:String,
+        @Header("access_token") access_token: String,
     ): Observable<GetProfileResponse>
 
     @FormUrlEncoded
     @POST(AppConstant.UpdateStatus)
     fun UpdateStatus(
         @Header("access_token") access_token: String,
-        @Field("washer_status")washer_status:Int
+        @Field("washer_status") washer_status: Int,
+        @Field("washer_status_time") washer_status_time: Long,
     ): Observable<UpdateStatusResponse>
 
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* @FormUrlEncoded
