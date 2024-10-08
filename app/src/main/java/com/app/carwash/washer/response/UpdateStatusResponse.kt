@@ -57,7 +57,7 @@ data class UpdateStatusResponse(
             @SerializedName("latitude")
             val latitude: Double?,
             @SerializedName("location")
-            val location: Location?,
+            val location: List<Location?>?,
             @SerializedName("longitude")
             val longitude: Double?,
             @SerializedName("mobile_number")

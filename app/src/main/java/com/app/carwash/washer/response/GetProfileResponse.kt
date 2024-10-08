@@ -57,7 +57,7 @@ data class GetProfileResponse(
             @SerializedName("latitude")
             val latitude: Double?,
             @SerializedName("location")
-            val location: Location?,
+            val location: List<Location?>?,
             @SerializedName("longitude")
             val longitude: Double?,
             @SerializedName("mobile_number")
@@ -96,6 +96,8 @@ data class GetProfileResponse(
                 val accountNumber: Long?,
                 @SerializedName("code")
                 val code: String?,
+                @SerializedName("iban_number")
+                val ibanNumber: String?,
                 @SerializedName("name")
                 val name: String?,
                 @SerializedName("name_ar")

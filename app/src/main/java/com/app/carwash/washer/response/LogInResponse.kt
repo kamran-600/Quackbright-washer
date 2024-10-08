@@ -59,7 +59,7 @@ data class LogInResponse(
             @SerializedName("latitude")
             val latitude: Double?,
             @SerializedName("location")
-            val location: Location?,
+            val location: List<Location?>?,
             @SerializedName("longitude")
             val longitude: Double?,
             @SerializedName("mobile_number")
@@ -83,7 +83,9 @@ data class LogInResponse(
             @SerializedName("updatedAt")
             val updatedAt: String?,
             @SerializedName("washer_status")
-            val washerStatus: Int?
+            val washerStatus: Int?,
+            @SerializedName("washer_status_time")
+            val washerStatusTime: Long?
         ) {
             data class BankDetails(
                 @SerializedName("account_holder_name")
@@ -96,6 +98,8 @@ data class LogInResponse(
                 val accountNumber: Long?,
                 @SerializedName("code")
                 val code: String?,
+                @SerializedName("iban_number")
+                val ibanNumber: String?,
                 @SerializedName("name")
                 val name: String?,
                 @SerializedName("name_ar")
