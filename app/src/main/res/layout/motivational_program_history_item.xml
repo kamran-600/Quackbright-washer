@@ -1,0 +1,132 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="15dp"
+    android:background="@drawable/grey_outline_12_bg"
+    android:paddingBottom="15dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTop"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_margin="1dp"
+        android:background="@drawable/history_status_12_bg"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatusText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/gotham_book"
+            android:maxLines="1"
+            android:text="Status"
+            android:textColor="#1A1A1A"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/gotham_medium"
+            android:gravity="end"
+            android:maxLines="1"
+            android:text="Paid"
+            android:textColor="#00841D"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvStatusText"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <View
+        android:id="@+id/horizontalLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#D2D2D2"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
+
+    <TextView
+        android:id="@+id/tvRedemptionDateTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="10dp"
+        android:drawablePadding="8dp"
+        android:text="Redemption Date"
+        android:textColor="#1A1A1A"
+        android:textSize="10sp"
+        android:fontFamily="@font/gotham_book"
+        app:drawableStartCompat="@drawable/calendar"
+        app:layout_constraintEnd_toStartOf="@id/verticalLine"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+    <TextView
+        android:id="@+id/tvRedemptionDate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:text="25th May, 2024"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/tvRedemptionDateTxt"
+        app:layout_constraintStart_toStartOf="@id/tvRedemptionDateTxt"
+        app:layout_constraintTop_toBottomOf="@id/tvRedemptionDateTxt" />
+
+    <View
+        android:id="@+id/verticalLine"
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:background="#D2D2D2"
+        app:layout_constraintBottom_toBottomOf="@id/tvRedemptionDate"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvRedemptionDateTxt" />
+
+    <TextView
+        android:id="@+id/tvAmountReceivedTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:drawablePadding="8dp"
+        android:gravity="end"
+        android:text="Amount Received"
+        android:textColor="#1A1A1A"
+        android:textSize="10sp"
+        android:fontFamily="@font/gotham_book"
+        app:drawableEndCompat="@drawable/amount_received"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/verticalLine"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+    <TextView
+        android:id="@+id/tvAmountReceived"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:gravity="end"
+        android:text="30 SAR"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/tvAmountReceivedTxt"
+        app:layout_constraintStart_toStartOf="@id/tvAmountReceivedTxt"
+        app:layout_constraintTop_toBottomOf="@id/tvAmountReceivedTxt" />
+</androidx.constraintlayout.widget.ConstraintLayout>

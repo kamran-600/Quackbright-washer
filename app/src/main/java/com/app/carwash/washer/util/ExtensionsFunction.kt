@@ -7,9 +7,12 @@ import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.text.TextUtils
@@ -17,6 +20,7 @@ import android.text.format.DateFormat
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
+import android.view.LayoutInflater
 import android.view.View
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
@@ -25,8 +29,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.app.carwash.washer.R
+import com.app.carwash.washer.databinding.SuccessDialogBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
@@ -187,6 +194,38 @@ fun View.goBack() {
         }
     }
 }
+
+
+fun showSuccessDialog(context : Context, title : String, desc : String? = null, onDismissGotoDestination : AppCompatActivity, dismissTimeMillis : Long = 1500){
+    val builder = MaterialAlertDialogBuilder(context)
+    val successDialogBinding = SuccessDialogBinding.inflate(LayoutInflater.from(context))
+    successDialogBinding.txtTitle.text = title
+    successDialogBinding.txtDesc.apply {
+        isVisible = desc != null
+        text = desc
+    }
+    builder.setView(successDialogBinding.root)
+    val dialog = builder.create()
+    dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+    dialog.show()
+
+
+    successDialogBinding.root.setOnClickListener {
+        dialog.dismiss()
+
+    }
+
+    dialog.setOnDismissListener {
+        (context as AppCompatActivity).moveActivity(onDismissGotoDestination)
+//        context.finishAffinity()
+    }
+
+    Handler(Looper.getMainLooper()).postDelayed({
+        dialog.dismiss()
+    }, dismissTimeMillis)
+}
+
+
 
 fun AppCompatActivity.moveActivity(activity: Activity) {
     startActivity(Intent(this, activity::class.java))

@@ -1,0 +1,186 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:paddingBottom="15dp"
+    android:layout_marginBottom="15dp"
+    android:background="@drawable/grey_outline_12_bg">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:background="@drawable/grey_outline_12_bg"
+        android:backgroundTint="@color/project_color"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCustomerRatingTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Customer Rating"
+            android:fontFamily="@font/gotham_book"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toBottomOf="@id/tvCustomerRatingTxt"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatRatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="18dp"
+                android:layout_marginEnd="10dp"
+                android:progressDrawable="@drawable/custom_rating_bar"
+                android:rating="3.5" />
+
+
+            <TextView
+                android:id="@+id/tvRating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/gotham_medium"
+                android:text="3.5"
+                android:layout_marginTop="1dp"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                />
+
+
+
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <TextView
+        android:id="@+id/tvTotalCompletedTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/gotham_book"
+        android:text="Total Completed"
+        android:textColor="#A3A3A3"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toStartOf="@id/verticalLine"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
+
+    <TextView
+        android:id="@+id/tvTotalCompletedWashesCount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:text="50 Washes"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        android:drawablePadding="5dp"
+        app:drawableStartCompat="@drawable/car_ic"
+        app:layout_constraintEnd_toEndOf="@id/tvTotalCompletedTxt"
+        app:layout_constraintStart_toStartOf="@id/tvTotalCompletedTxt"
+        app:layout_constraintTop_toBottomOf="@id/tvTotalCompletedTxt" />
+
+    <View
+        android:id="@+id/verticalLine"
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:background="#D2D2D2"
+        app:layout_constraintBottom_toBottomOf="@id/tvTotalCompletedWashesCount"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvTotalCompletedTxt" />
+
+    <TextView
+        android:id="@+id/tvTimeTakenTxt"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="15dp"
+        android:gravity="end"
+        android:text="Time Taken"
+        android:textColor="#A3A3A3"
+        android:fontFamily="@font/gotham_book"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/verticalLine"
+        app:layout_constraintTop_toBottomOf="@id/clTop" />
+
+    <TextView
+        android:id="@+id/tvTimeTaken"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:gravity="end"
+        android:text="35 Mins"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        android:drawablePadding="3dp"
+        app:drawableStartCompat="@drawable/clock_ic_small"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="@id/tvTimeTakenTxt"
+        app:layout_constraintTop_toBottomOf="@id/tvTimeTakenTxt" />
+
+
+    <View
+        android:id="@+id/horizontalLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#D2D2D2"
+        android:layout_marginTop="15dp"
+        android:layout_marginHorizontal="20dp"
+        app:layout_constraintTop_toBottomOf="@id/verticalLine" />
+
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStatusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/gotham_book"
+        android:maxLines="1"
+        android:text="Status"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="20dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/gotham_medium"
+        android:gravity="end"
+        android:maxLines="1"
+        android:text="Redeemed"
+        android:layout_marginTop="15dp"
+        android:textColor="#00841D"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvStatusText"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

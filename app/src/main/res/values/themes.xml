@@ -2,7 +2,8 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Carwash_washer" parent="Theme.MaterialComponents.Light.NoActionBar">
         <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/project_color</item>
+        <item name="colorAccent">@color/project_color</item>
     </style>
 
     <style name="Theme.Carwash_washer" parent="Base.Theme.Carwash_washer" />
