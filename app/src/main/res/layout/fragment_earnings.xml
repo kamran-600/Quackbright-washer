@@ -280,12 +280,29 @@
                     android:fontFamily="@font/gotham_bold"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:paddingHorizontal="10dp"
-                    android:text="40SR"
+                    android:paddingStart="10dp"
+                    android:text="40"
                     android:textColor="#1A1A1A"
                     android:textSize="32sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/gotham_bold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:paddingEnd="10dp"
+                    android:text="SR"
+                    android:textColor="#1A1A1A"
+                    android:textSize="18sp"
+                    android:paddingBottom="2dp"
+                    app:layout_constraintStart_toEndOf="@id/tvSalary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/tvSalary" />
 
 
                 <TextView
@@ -398,12 +415,30 @@
                     android:fontFamily="@font/gotham_bold"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:paddingHorizontal="10dp"
-                    android:text="12SR"
+                    android:paddingStart="10dp"
+                    android:text="12"
                     android:textColor="#1A1A1A"
                     android:textSize="32sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
+
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/gotham_bold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:paddingEnd="10dp"
+                    android:text="SR"
+                    android:textColor="#1A1A1A"
+                    android:textSize="18sp"
+                    android:paddingBottom="2dp"
+                    app:layout_constraintStart_toEndOf="@id/tvCommissions"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/tvCommissions" />
 
 
                 <TextView
@@ -514,12 +549,32 @@
                     android:fontFamily="@font/gotham_bold"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:paddingHorizontal="10dp"
-                    android:text="5SR"
+                    android:paddingStart="10dp"
+                    android:text="5"
                     android:textColor="#1A1A1A"
                     android:textSize="32sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/gotham_bold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:paddingEnd="10dp"
+                    android:text="SR"
+                    android:textColor="#1A1A1A"
+                    android:textSize="18sp"
+                    android:paddingBottom="2dp"
+                    app:layout_constraintStart_toEndOf="@id/tvTips"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/tvTips" />
+
+
+
 
 
                 <TextView
@@ -632,12 +687,29 @@
                     android:fontFamily="@font/gotham_bold"
                     android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:paddingHorizontal="10dp"
-                    android:text="5SR"
+                    android:paddingStart="10dp"
+                    android:text="400"
                     android:textColor="#1A1A1A"
                     android:textSize="32sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/gotham_bold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:paddingEnd="10dp"
+                    android:text="SR"
+                    android:textColor="#1A1A1A"
+                    android:textSize="18sp"
+                    android:paddingBottom="2dp"
+                    app:layout_constraintStart_toEndOf="@id/tvTotalEarning"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/tvTotalEarning" />
 
 
                 <TextView

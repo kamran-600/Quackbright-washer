@@ -37,7 +37,9 @@ class MotivationalProgramDetailsActivity : BaseActivity() {
                 "You have completed your motivational target!",
                 CustomerRatingSummaryActivity()
             )
+//            finish()
         },2000)
+
 
 
 

@@ -218,6 +218,7 @@ fun showSuccessDialog(context : Context, title : String, desc : String? = null, 
     dialog.setOnDismissListener {
         (context as AppCompatActivity).moveActivity(onDismissGotoDestination)
 //        context.finishAffinity()
+        context.finish()
     }
 
     Handler(Looper.getMainLooper()).postDelayed({
