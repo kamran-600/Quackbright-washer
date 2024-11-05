@@ -33,6 +33,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import com.app.carwash.washer.R
 import com.app.carwash.washer.databinding.SuccessDialogBinding
+import com.app.carwash.washer.ui.home.BookingDetailActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
@@ -196,7 +197,13 @@ fun View.goBack() {
 }
 
 
-fun showSuccessDialog(context : Context, title : String, desc : String? = null, onDismissGotoDestination : AppCompatActivity, dismissTimeMillis : Long = 1500){
+fun showSuccessDialog(
+    context: Context,
+    title: String,
+    desc: String? = null,
+    onDismissGotoDestination: AppCompatActivity,
+    dismissTimeMillis: Long = 1500
+) {
     val builder = MaterialAlertDialogBuilder(context)
     val successDialogBinding = SuccessDialogBinding.inflate(LayoutInflater.from(context))
     successDialogBinding.txtTitle.text = title
@@ -227,23 +234,20 @@ fun showSuccessDialog(context : Context, title : String, desc : String? = null, 
 }
 
 
-
 fun AppCompatActivity.moveActivity(activity: Activity) {
     startActivity(Intent(this, activity::class.java))
 }
 
 fun AppCompatActivity.moveActivityWithNo(activity: Activity, number: Int) {
     startActivity(
-        Intent(this, activity::class.java)
-            .putExtra("page_no", number)
+        Intent(this, activity::class.java).putExtra("page_no", number)
     )
 }
 
 fun Fragment.moveActivityWithNoF(activity: Activity, number: Int) {
-    startActivity(
-        Intent(requireContext(), activity::class.java)
-            .putExtra("page_no", number)
-    )
+    val intent = Intent(requireContext(), activity::class.java)
+    intent.putExtra("page_no", number)
+    startActivity(intent)
 }
 
 
@@ -253,8 +257,7 @@ fun AppCompatActivity.showToast(message: String?) {
 
 fun File.toConvertMultipartBodyPart(keyName: String): MultipartBody.Part? = this.let {
     MultipartBody.Part.createFormData(
-        keyName, it.name,
-        it.asRequestBody("image/*".toMediaTypeOrNull())
+        keyName, it.name, it.asRequestBody("image/*".toMediaTypeOrNull())
     )
 }
 
@@ -334,8 +337,7 @@ fun EditText.isEditTextEmpty(message: String): Boolean {
         onSnackToast(this, message)
         this.requestFocus()
         false
-    } else
-        true
+    } else true
 }
 
 //EditText is Empty
@@ -346,8 +348,7 @@ fun TextView.isEditTextEmpty(message: String): Boolean {
         onSnackToast(this, message)
         this.requestFocus()
         false
-    } else
-        true
+    } else true
 }
 
 //TextView Equal
@@ -358,8 +359,7 @@ fun TextView.isEqualData(message: String, data: String): Boolean {
         onSnackToast(this, message)
         this.requestFocus()
         false
-    } else
-        true
+    } else true
 }
 
 //Check Valid Email
@@ -369,8 +369,7 @@ fun EditText.isValidEmailId(email: String): Boolean {
         onSnackToast(this, email)
         this.requestFocus(this.getString().length)
         false
-    } else
-        true
+    } else true
 
 }
 
@@ -393,15 +392,14 @@ fun AppCompatActivity.setStatusBarColor() {
 @RequiresApi(Build.VERSION_CODES.M)
 fun onSnackToast(view: View, message: String) {
     val snackbar = Snackbar.make(
-        view, message,
-        Snackbar.LENGTH_LONG
+        view, message, Snackbar.LENGTH_LONG
     )
     snackbar.setActionTextColor(Color.WHITE)
     val snackbarView = snackbar.view
     snackbarView.setBackgroundColor(Color.WHITE)
-    val textView =
-        snackbarView.findViewById(com.google.android.material.R.id.snackbar_text) as TextView
-    textView.setTextColor(Color.WHITE)
+//    val textView =
+//        snackbarView.findViewById(com.google.android.material.R.id.snackbar_text) as TextView
+//    textView.setTextColor(Color.WHITE)
     //textView.setTextAppearance(R.style.Text_Regular_14_White)
     snackbar.show()
 }
@@ -429,8 +427,7 @@ fun EditText.checkEditTextLength(message: String): Boolean {
         this.requestFocus(this.getString().length)
 
         false
-    } else
-        true
+    } else true
 }
 
 
@@ -486,8 +483,8 @@ fun EditText.showHidePassword(visible: Boolean) {
     }
 }
 
-fun String.isValidEmail(): Boolean = this.isNotEmpty() &&
-        Patterns.EMAIL_ADDRESS.matcher(this).matches()
+fun String.isValidEmail(): Boolean =
+    this.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(this).matches()
 
 /*fun TextView.setCustomDate() {
     val c = Calendar.getInstance()
@@ -552,8 +549,7 @@ fun EditText.isPasswordMatch(password: String, message: String): Boolean {
         onSnackToast(this, message)
         this.requestFocus(this.getString().length)
         false
-    } else
-        true
+    } else true
 }
 
 
@@ -585,12 +581,10 @@ fun compressImageFile(context: Context?, pathUri: Uri): File {
     var scale = 1
     if (o.outHeight > IMAGE_MAX_SIZE || o.outWidth > IMAGE_MAX_SIZE) {
         scale = Math.pow(
-            2.0,
-            Math.ceil(
+            2.0, Math.ceil(
                 Math.log(
                     IMAGE_MAX_SIZE / Math.max(
-                        o.outHeight,
-                        o.outWidth
+                        o.outHeight, o.outWidth
                     ).toDouble()
                 ) / Math.log(0.5)
             )
@@ -678,11 +672,7 @@ fun getRealPathFromURI(context: Context, contentUri: Uri?): String? {
                         else -> {
                             try {
                                 cursor = context.contentResolver.query(
-                                    contentUri!!,
-                                    proj,
-                                    null,
-                                    null,
-                                    null
+                                    contentUri!!, proj, null, null, null
                                 )
                                 when {
                                     cursor == null -> return contentUri.path
@@ -731,8 +721,7 @@ fun convertFormFileToMultipartBodyList(
     for (i in 0 until file?.size!!) {
         list.add(file!![i].let {
             MultipartBody.Part.createFormData(
-                key, it.name,
-                it.asRequestBody("image/*".toMediaTypeOrNull())
+                key, it.name, it.asRequestBody("image/*".toMediaTypeOrNull())
             )
 
         })
@@ -742,8 +731,7 @@ fun convertFormFileToMultipartBodyList(
 
 fun convertFormFileToMultipartBody(key: String, file: File?): MultipartBody.Part? = file?.let {
     MultipartBody.Part.createFormData(
-        key, it.name,
-        it.asRequestBody("image/*".toMediaTypeOrNull())
+        key, it.name, it.asRequestBody("image/*".toMediaTypeOrNull())
     )
 }
 
@@ -752,8 +740,7 @@ fun AppCompatActivity.getImageUri(inImage: Bitmap): Uri {
     val bytes = ByteArrayOutputStream()
     inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes)
     val path = MediaStore.Images.Media.insertImage(
-        this.contentResolver, inImage,
-        "IMG_${System.currentTimeMillis()}", null
+        this.contentResolver, inImage, "IMG_${System.currentTimeMillis()}", null
     )
     return Uri.parse(path)
 }
@@ -899,8 +886,7 @@ fun createFormData(
                 } catch (e: Exception) {
                 }
 
-                */
-/*mimeType = file?.path?.getMimeType()!!*//*
+                *//*mimeType = file?.path?.getMimeType()!!*//*
 
 
                 if (tampMimeType == null || tampMimeType.isEmpty()) {

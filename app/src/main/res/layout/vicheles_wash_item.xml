@@ -1,0 +1,120 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/grey_outline_12_bg"
+    android:paddingBottom="15dp">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/ivVehicleLogo"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/suzuki"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:riv_border_color="#D2D2D2"
+        app:riv_border_width="1dp"
+        app:riv_oval="true" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvVehicleName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/gotham_book"
+        android:text="Swift Dzire"
+        android:textColor="#1B1D21"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/ivVehicleLogo"
+        app:layout_constraintStart_toEndOf="@id/ivVehicleLogo"
+        app:layout_constraintTop_toTopOf="@id/ivVehicleLogo" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/ivlogo"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="10dp"
+        android:src="@drawable/suzuki"
+        app:layout_constraintBottom_toBottomOf="@id/ivVehicleLogo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/ivVehicleLogo" />
+
+    <View
+        android:id="@+id/horizontalLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="10dp"
+        android:background="#D2D2D2"
+        app:layout_constraintTop_toBottomOf="@id/ivVehicleLogo" />
+
+    <TextView
+        android:id="@+id/tvModel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_book"
+        android:text="Vehicle Model"
+        android:textColor="#555555"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toStartOf="@id/verticalLine"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+    <TextView
+        android:id="@+id/tvVehicleModel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:text="JDGB4512"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/tvModel"
+        app:layout_constraintStart_toStartOf="@id/tvModel"
+        app:layout_constraintTop_toBottomOf="@id/tvModel" />
+
+    <View
+        android:id="@+id/verticalLine"
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:background="#D2D2D2"
+        app:layout_constraintBottom_toBottomOf="@id/tvVehicleModel"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvModel" />
+
+    <TextView
+        android:id="@+id/tvPlate"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:fontFamily="@font/gotham_book"
+        android:gravity="end"
+        android:text="Plate Number"
+        android:textColor="#1A1A1A"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/verticalLine"
+        app:layout_constraintTop_toBottomOf="@id/horizontalLine" />
+
+    <TextView
+        android:id="@+id/tvPlateNumber"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/gotham_medium"
+        android:gravity="end"
+        android:text="UK0254"
+        android:textColor="#1A1A1A"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/tvPlate"
+        app:layout_constraintStart_toStartOf="@id/tvPlate"
+        app:layout_constraintTop_toBottomOf="@id/tvPlate" />
+</androidx.constraintlayout.widget.ConstraintLayout>

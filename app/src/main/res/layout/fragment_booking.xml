@@ -1,20 +1,439 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".ui.home.BookingFragment">
 
-
-    <ImageView
-        android:id="@+id/imgBack"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:paddingHorizontal="-50dp"
-        android:src="@drawable/carwash_driver_screen"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_10sdp">
 
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <RadioButton
+            android:id="@+id/tvOngoing"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:background="@drawable/service_bg_selector"
+            android:button="@null"
+            android:fontFamily="@font/gotham_medium"
+            android:gravity="center"
+            android:text="Ongoing"
+            android:textColor="#522A75"
+            app:layout_constraintEnd_toStartOf="@id/tvUpcoming"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <RadioButton
+            android:id="@+id/tvUpcoming"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/service_bg_selector"
+            android:button="@null"
+            android:fontFamily="@font/gotham_medium"
+            android:gravity="center"
+            android:text="Upcoming"
+            android:textColor="#522A75"
+            app:layout_constraintEnd_toStartOf="@id/tvPast"
+            app:layout_constraintStart_toEndOf="@id/tvOngoing"
+            app:layout_constraintTop_toTopOf="@id/tvOngoing" />
+
+        <RadioButton
+            android:id="@+id/tvPast"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="@dimen/_20sdp"
+            android:background="@drawable/service_bg_selector"
+            android:button="@null"
+            android:fontFamily="@font/gotham_medium"
+            android:gravity="center"
+            android:text="Past"
+            android:textColor="#522A75"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvUpcoming"
+            app:layout_constraintTop_toTopOf="@id/tvUpcoming" />
+
+
+        <!--        OnGoing UI-->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constOngoing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@color/white"
+            android:visibility="visible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvUpcoming">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ConstPackageNameDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/border_color_12"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvPackageNameDateTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/gotham_medium"
+                    android:gravity="center"
+                    android:paddingVertical="10dp"
+                    android:text="Package Name | 25-06-2024 | 10:00am"
+                    android:textColor="#1A1A1A"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/vLine1"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D2D2D2"
+                    app:layout_constraintTop_toBottomOf="@id/tvPackageNameDateTime" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvOrderId"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="10dp"
+                    android:paddingVertical="10dp"
+                    android:text="Booking ID : #0090000391"
+                    android:textColor="#522A75"
+                    app:layout_constraintEnd_toStartOf="@+id/tvSingleVehicle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/vLine1" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvSingleVehicle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/single_vihicle_bg"
+                    android:drawableStart="@drawable/bkng_dot_single_vehicle"
+                    android:drawablePadding="5dp"
+                    android:paddingVertical="10dp"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="@dimen/_10sdp"
+                    android:text="Single Vehicle"
+                    android:textColor="#201E1E"
+                    app:layout_constraintBottom_toBottomOf="@id/tvOrderId"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tvOrderId" />
+
+
+                <View
+                    android:id="@+id/vLine2"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="#D2D2D2"
+                    app:layout_constraintTop_toBottomOf="@id/tvOrderId" />
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvUserNameInOder"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/gotham_book"
+                    android:text="Aman Singh"
+                    android:textColor="#555555"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toStartOf="@id/vLine3"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/vLine2" />
+
+                <View
+                    android:id="@+id/vLine3"
+                    android:layout_width="1dp"
+                    android:layout_height="0dp"
+                    android:background="#D2D2D2"
+                    app:layout_constraintBottom_toBottomOf="@id/tvContactUs"
+                    app:layout_constraintEnd_toStartOf="@id/tvUserNameInO"
+                    app:layout_constraintStart_toEndOf="@id/tvUserNameInOder"
+                    app:layout_constraintTop_toTopOf="@id/tvUserNameInOder" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvUserNameInO"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/gotham_book"
+                    android:gravity="end"
+                    android:text="2121 Alamal Riyad."
+                    android:textColor="#555555"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/vLine3"
+                    app:layout_constraintTop_toBottomOf="@id/vLine2" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvContactUs"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:fontFamily="@font/gotham_bold"
+                    android:paddingVertical="5dp"
+                    android:text="+91-354822151"
+                    android:textColor="#1A1A1A"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toStartOf="@id/vLine3"
+                    app:layout_constraintStart_toStartOf="@id/tvUserNameInOder"
+                    app:layout_constraintTop_toBottomOf="@id/tvUserNameInOder" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:drawableStart="@drawable/distance_pin"
+                    android:drawablePadding="10dp"
+                    android:fontFamily="@font/gotham_book"
+                    android:paddingVertical="5dp"
+                    android:text="5 KM Away"
+                    android:textColor="#555555"
+                    android:textSize="12sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tvContactUs" />
+
+                <View
+                    android:id="@+id/vLine5"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="10dp"
+                    android:background="#D2D2D2"
+                    app:layout_constraintTop_toBottomOf="@id/tvContactUs" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:ellipsize="end"
+                    android:paddingVertical="10dp"
+                    android:text="@string/note_lorem_ipsum_is_simply_dummy_text_of_the_printing_and_typesetting_industry"
+                    android:textColor="#000000"
+                    android:textSize="12sp"
+                    app:layout_constraintTop_toBottomOf="@id/vLine5" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvAdditionalItems"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/gotham_bold"
+                android:text="Additional Items"
+                android:textColor="#201E1E"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ConstPackageNameDateTime" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAdditionalItems"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginHorizontal="20dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/tvAdditionalItems"
+                tools:itemCount="1"
+                tools:listitem="@layout/single_additional_item" />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvVehiclesWash"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/gotham_bold"
+                android:text="Vehicles to Wash"
+                android:textColor="#201E1E"
+                android:textSize="16sp"
+                app:layout_constraintStart_toStartOf="@id/rvAdditionalItems"
+                app:layout_constraintTop_toBottomOf="@id/rvAdditionalItems" />
+
+
+            <!--btn click and ui change-->
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/ConstBtns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:visibility="visible"
+                app:layout_constraintTop_toBottomOf="@id/tvVehiclesWash">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvVehiclesWash"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="20dp"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:itemCount="1"
+                    tools:listitem="@layout/vicheles_wash_item" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btnStatusGoClean"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/project_btn_bg"
+                    android:backgroundTint="#F5F1F8"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="14dp"
+                    android:text="@string/status_go_clean"
+                    app:layout_constraintEnd_toStartOf="@id/btnArrivedtoLocation"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/rvVehiclesWash" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btnArrivedtoLocation"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/project_btn_bg"
+                    android:drawableStart="@drawable/bkng_arrived_location"
+                    android:gravity="center"
+                    android:paddingVertical="14dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="10dp"
+                    android:text="Arrived to Location"
+                    android:textColor="@color/white"
+                    app:layout_constraintBottom_toBottomOf="@id/btnStatusGoClean"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/btnStatusGoClean" />
+
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/ivMassage"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/chat"
+                    app:layout_constraintEnd_toStartOf="@id/ivCall"
+                    app:layout_constraintStart_toStartOf="@id/btnStatusGoClean"
+                    app:layout_constraintTop_toBottomOf="@id/btnStatusGoClean"
+                    app:riv_border_color="#D2D2D2"
+                    app:riv_border_width="1dp"
+                    app:riv_oval="true" />
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/ivCall"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/call"
+                    app:layout_constraintStart_toEndOf="@id/ivMassage"
+                    app:layout_constraintTop_toTopOf="@id/ivMassage"
+                    app:riv_border_color="#D2D2D2"
+                    app:riv_border_width="1dp"
+                    app:riv_oval="true" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/btnCancel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/cancle_btn_bg"
+                    android:gravity="center"
+                    android:paddingVertical="14dp"
+                    android:text="Cancle Booking"
+                    android:textColor="#D40000"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/btnArrivedtoLocation"
+                    app:layout_constraintTop_toTopOf="@id/ivCall" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCarWash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="5dp"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/tvVehiclesWash"
+                tools:itemCount="1"
+                tools:listitem="@layout/car_wash_item" />
+
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/btnCancelBooking"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/cancle_btn_bg"
+                android:gravity="center"
+                android:paddingVertical="14dp"
+                android:text="@string/cancel_booking"
+                android:textColor="#D40000"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/rvCarWash"
+                app:layout_goneMarginTop="10dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!--        UpComing UI-->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvUpcoming"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false"
+            android:paddingBottom="10dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/tvUpcoming"
+            tools:itemCount="2"
+            tools:listitem="@layout/upcoming_item" />
+
+        <!--        Past UI-->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPast"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false"
+            android:paddingBottom="10dp"
+            android:visibility="gone"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            app:layout_constraintTop_toBottomOf="@id/tvUpcoming"
+            tools:itemCount="2"
+            tools:listitem="@layout/past_item" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

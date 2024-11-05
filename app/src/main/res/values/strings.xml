@@ -2,4 +2,19 @@
     <string name="app_name">Quack Washer</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="note_lorem_ipsum_is_simply_dummy_text_of_the_printing_and_typesetting_industry"><b>Note :</b> Lorem Ipsum is simply dummy text of the printing and typesetting industry....</string>
+    <string name="status_go_clean"><font color="#522A75">Status : </font><font color="#C3A91C">Go Clean</font></string>
+    <string name="status_upcoming"><font color="#522A75">Status : </font><font color="#C3A91C">Upcoming</font></string>
+    <string name="cancel_booking">Cancel Booking</string>
+    <string name="update_status">Update Status</string>
+
+
+    <string-array name="status_items">
+        <item>Go Clean</item>
+        <item>Arrived</item>
+        <item>Quacking</item>
+        <item>Bright</item>
+    </string-array>
+
+
 </resources>

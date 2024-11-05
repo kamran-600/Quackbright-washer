@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/cancel_dialog_bg"
+    android:paddingBottom="20dp"
+    tools:context=".ui.home.BottomSheetFragment">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCancelationReason"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/cancel_dialog_bg"
+        android:backgroundTint="#522A75"
+        android:fontFamily="@font/gotham_bold"
+        android:gravity="center"
+        android:paddingVertical="10dp"
+        android:text="Cancelation Reason"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCancelationReason"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/tvCancelationReason"
+        tools:itemCount="5"
+        tools:listitem="@layout/cancle_reason_item" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etReason"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/edit_text_outline9"
+        android:fontFamily="@font/gotham_book"
+        android:gravity="start"
+        android:hint="Write the reason here......."
+        android:paddingStart="10dp"
+        android:paddingTop="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="#1B1D21"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/rvCancelationReason" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/btnSubmitCancle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/project_btn_bg"
+        android:fontFamily="@font/gotham_medium"
+        android:gravity="center"
+        android:paddingVertical="14dp"
+        android:text="Submit &amp; Cancel"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintTop_toBottomOf="@id/etReason" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
