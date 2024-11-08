@@ -11,7 +11,6 @@
         android:id="@+id/imgBack"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:paddingHorizontal="-50dp"
         android:src="@drawable/carwash_driver_screen"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
