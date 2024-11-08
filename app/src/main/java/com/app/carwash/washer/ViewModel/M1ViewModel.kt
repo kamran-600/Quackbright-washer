@@ -8,8 +8,8 @@ import com.app.carwash.washer.response.GetProfileResponse
 import com.app.carwash.washer.response.LogInResponse
 import com.app.carwash.washer.response.UpdateStatusResponse
 import com.app.carwash.washer.response.Verifyotpresponse
-import io.reactivex.disposables.Disposable
 import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.disposables.Disposable
 import io.reactivex.schedulers.Schedulers
 
 
@@ -22,7 +22,7 @@ class M1ViewModel : BaseViewModel() {
     val logInResponse = MutableLiveData<LogInResponse>()
     fun LoginHitApi(
         language: Int, country_code: String,
-        mobile_number: String, device_type: String,  password: String,
+        mobile_number: String, device_type: String, password: String,
         device_token: String, latitude: String, longitude: String,
     ) {
         disposable = api.Login(
@@ -144,12 +144,14 @@ class M1ViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
- val updateStatusResponse = MutableLiveData<UpdateStatusResponse>()
+
+
+    val updateStatusResponse = MutableLiveData<UpdateStatusResponse>()
     fun UpdateStatusApi(
-        access_token: String,washer_status:Int,washer_status_time:Long
+        access_token: String, washer_status: Int, washer_status_time: Long,
     ) {
         disposable = api.UpdateStatus(
-            access_token , washer_status, washer_status_time
+            access_token, washer_status, washer_status_time
         )
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
@@ -165,6 +167,223 @@ class M1ViewModel : BaseViewModel() {
                     error.value = it
                 })
     }
+
+
+    val bookingUpcomingResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingUpcoming(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingUpcomingList(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+    val bookingOngoingResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingOngoing(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingOngoingList(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val bookingPastResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingPast(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingPastList(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+
+    val bookingUpdateStatusResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingUpdateStatus(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingUpdateStatus(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+    val bookingCancelResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingCancel(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingCancel(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+    val updateVehicleStatusResponse = MutableLiveData<UpdateStatusResponse>()
+    fun UpdateVehicleStatus(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.updateVehicleStatus(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+
+    val uploadImageResponse = MutableLiveData<UpdateStatusResponse>()
+    fun UploadImage(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.uploadImage(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+ val bookingDetailResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingDetail(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingDetail(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+
+ val bookingMarkAsCompleteResponse = MutableLiveData<UpdateStatusResponse>()
+    fun BookingMarkAsComplete(
+        access_token: String, washer_status: Int, washer_status_time: Long,
+    ) {
+        disposable = api.bookingMarkAsComplete(
+            access_token
+        )
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .doOnSubscribe {
+                progress.value = true
+            }.doOnTerminate {
+                progress.value = false
+            }
+            .subscribe({
+                updateStatusResponse.value = it
+            },
+                {
+                    error.value = it
+                })
+    }
+
+
+
+
+
+
+
+
+
+
 
 
 }

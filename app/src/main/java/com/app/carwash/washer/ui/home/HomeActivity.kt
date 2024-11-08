@@ -6,8 +6,6 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
-import android.os.Looper
 import androidx.core.view.isVisible
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
@@ -16,6 +14,7 @@ import com.app.carwash.washer.R
 import com.app.carwash.washer.ViewModel.M1ViewModel
 import com.app.carwash.washer.databinding.ActivityHomeBinding
 import com.app.carwash.washer.base.BaseActivity
+import com.app.carwash.washer.ui.home.earning_fragment.EarningsFragment
 import com.app.carwash.washer.util.ErrorUtil
 import com.app.carwash.washer.util.ProgressDialogUtils
 import com.app.carwash.washer.util.SharedPreferenceUtil
@@ -34,18 +33,18 @@ class HomeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding=ActivityHomeBinding.inflate(layoutInflater)
+        binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         initViews()
         initControl()
         observer()
+
         binding.bottomNavigationView.itemIconTintList = null
         replaceFragment(BookingFragment())
         SharedPreferenceUtil.getInstance(this).isUserLogin = 2
         statusBarTransparentWithBlackIcons()
 
     }
-
 
 
     @SuppressLint("CommitTransaction")
@@ -76,7 +75,6 @@ class HomeActivity : BaseActivity() {
     }
 
     override fun initControl() {
-
 
 
         binding.bottomNavigationView.setOnItemSelectedListener {
@@ -122,7 +120,7 @@ class HomeActivity : BaseActivity() {
                         tvTimer.isVisible = false
                     }
 
-                        replaceFragment(ProfileFragment())
+                    replaceFragment(ProfileFragment())
 
 
                 }
@@ -130,10 +128,6 @@ class HomeActivity : BaseActivity() {
             }
             true
         }
-
-
-
-
 
 
         val currentTimeMillis = System.currentTimeMillis()
@@ -364,6 +358,8 @@ class HomeActivity : BaseActivity() {
 
 
         }
+
+
         model.progress.observe(this@HomeActivity) {
             if (it) {
                 ProgressDialogUtils.getInstance().hideProgress()

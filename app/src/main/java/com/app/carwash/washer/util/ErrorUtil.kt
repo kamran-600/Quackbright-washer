@@ -1,9 +1,12 @@
 package com.app.carwash.washer.util
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import android.widget.Toast
 import com.app.carwash.washer.been.ErrorBean
+import com.app.carwash.washer.ui.login.LoginActivity
 import com.app.carwash.washer.util.GsonUtil.getGsonInstance
 import retrofit2.HttpException
 import java.net.ConnectException
@@ -44,6 +47,7 @@ object ErrorUtil {
                       401   -> {
                             //Logout
                             displayError(context,throwable)
+
 /*
                           Toast.makeText(
                               context, "token has been expired",
@@ -78,10 +82,9 @@ object ErrorUtil {
                     exception.response()!!.errorBody()?.charStream(),
                     ErrorBean::class.java
             )
-            if (errorBody.message=="Account does not verified"){
-               /* if (context is SignInActivity){
-                    (context as SignInActivity).verify()
-                }*/
+            if (errorBody.message.contains("jwt expired") && context !is LoginActivity){
+                    context.startActivity(Intent(context, LoginActivity::class.java))
+                    ( context as Activity).finishAffinity()
             }
             Toast.makeText(context, errorBody.message, Toast.LENGTH_SHORT).show()
 

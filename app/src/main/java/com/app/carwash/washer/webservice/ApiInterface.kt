@@ -65,6 +65,56 @@ interface ApiInterface {
     ): Observable<UpdateStatusResponse>
 
 
+    @GET(AppConstant.bookingUpcomingList)
+    fun bookingUpcomingList(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+
+    @GET(AppConstant.bookingOngoingList)
+    fun bookingOngoingList(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+
+    @GET(AppConstant.bookingPastList)
+    fun bookingPastList(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+
+    @GET(AppConstant.bookingUpdateStatus)
+    fun bookingUpdateStatus(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+    @GET(AppConstant.bookingCancel)
+    fun bookingCancel(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+    @GET(AppConstant.updateVehicleStatus)
+    fun updateVehicleStatus(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+    @GET(AppConstant.uploadImage)
+    fun uploadImage(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+
+    @GET(AppConstant.bookingDetail)
+    fun bookingDetail(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+    @GET(AppConstant.bookingMarkAsComplete)
+    fun bookingMarkAsComplete(
+        @Header("access_token") access_token: String,
+    ): Observable<GetProfileResponse>
+
+
 }
 
 
